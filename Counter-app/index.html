@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter App</title>
+  <!-- React & ReactDOM via CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Babel for JSX transformation -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+    }
+    .card {
+      background: #ffffff;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      min-width: 250px;
+    }
+    .header {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 24px;
+    }
+    .counter {
+      font-size: 32px;
+      font-weight: 500;
+      color: #222222;
+      margin-bottom: 24px;
+    }
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn {
+      border: none;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-increment {
+      background-color: #28a745;
+    }
+    .btn-decrement {
+      background-color: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // 1. Header Component (Child of Display)
+    function Header() {
+      return <h1 className="header">Counter App</h1>;
+    }
+
+    // 2. Counter Component (Child of Display)
+    function Counter({ count }) {
+      return <div className="counter">{count}</div>;
+    }
+
+    // 3. Display Component (Child of App)
+    function Display({ count }) {
+      return (
+        <div className="display-section">
+          <Header />
+          <Counter count={count} />
+        </div>
+      );
+    }
+
+    // 4. Increment Button Component (Child of Button)
+    function IncrementButton({ onIncrement }) {
+      return (
+        <button className="btn btn-increment" onClick={onIncrement}>
+          Increment
+        </button>
+      );
+    }
+
+    // 5. Decrement Button Component (Child of Button)
+    function DecrementButton({ onDecrement }) {
+      return (
+        <button className="btn btn-decrement" onClick={onDecrement}>
+          Decrement
+        </button>
+      );
+    }
+
+    // 6. Button Component (Child of ButtonSection)
+    function Button({ onIncrement, onDecrement }) {
+      return (
+        <div className="button-group">
+          <IncrementButton onIncrement={onIncrement} />
+          <DecrementButton onDecrement={onDecrement} />
+        </div>
+      );
+    }
+
+    // 7. ButtonSection Component (Child of App)
+    function ButtonSection({ onIncrement, onDecrement }) {
+      return (
+        <div className="button-section">
+          <Button onIncrement={onIncrement} onDecrement={onDecrement} />
+        </div>
+      );
+    }
+
+    // 8. Main App Component (Root)
+    function App() {
+      const [count, setCount] = React.useState(0);
+
+      const handleIncrement = () => setCount((prev) => prev + 1);
+      const handleDecrement = () => setCount((prev) => prev - 1);
+
+      return (
+        <div className="card">
+          <Display count={count} />
+          <ButtonSection
+            onIncrement={handleIncrement}
+            onDecrement={handleDecrement}
+          />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
